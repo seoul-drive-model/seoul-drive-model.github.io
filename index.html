@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</title>
+<meta name="description" content="Project page of “Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds”: videos generated on real Seoul streets from a traffic simulation.">
+<link rel="stylesheet" href="static/css/wanted-sans.css">
+<link rel="stylesheet" href="static/css/style.css">
+<script defer src="static/js/main.js"></script>
+<script defer src="static/js/world-data.js"></script>
+<script defer src="static/js/world.js"></script>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<main id="top">
+
+<header class="hero">
+  <div class="related">
+    <button type="button" class="relbtn" aria-haspopup="true" aria-expanded="false" aria-controls="related-menu">Related Projects<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <ul class="relmenu" id="related-menu" hidden>
+      <li><a href="https://seoul-world-model.github.io/" target="_blank" rel="noopener">Seoul World Model</a></li>
+      <li><span aria-disabled="true">Seoul World Model 2 (soon)</span></li>
+      <li><span aria-disabled="true">MetroMesh (soon)</span></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <h1>Seoul Drive Model
+      <span class="sub">Turning Real-World Streets into Programmable Driving Worlds</span>
+    </h1>
+    <ul class="authors" aria-label="Authors">
+      <li><a href="https://eenrue.github.io/">Hyunwook Choi</a><sup>1*</sup></li>
+      <li><a href="https://jho-yonsei.github.io/">Jungho Lee</a><sup>2*</sup></li>
+      <li><a href="https://scholar.google.com/citations?user=8wSdx3UAAAAJ">Hyunsung Kim</a><sup>1</sup></li>
+      <li><a href="https://dhyun22.github.io/">Dahyun Chung</a><sup>1</sup></li>
+      <li><a href="https://geonyeong-park.github.io/">Geon Yeong Park</a><sup>1</sup></li>
+      <li class="br" role="presentation" aria-hidden="true"></li>
+      <li><a href="https://cvlab.kaist.ac.kr/">Seungryong Kim</a><sup>1</sup></li>
+      <li><a href="https://wityworks.com/">Jin-Hwa Kim</a><sup>2,3†</sup></li>
+      <li><a href="https://sites.google.com/site/dyhan0920/">Dongyoon Han</a><sup>2,3†</sup></li>
+      <li><a href="https://sangdooyun.github.io/">Sangdoo Yun</a><sup>2,3†</sup></li>
+    </ul>
+    <ul class="affils" aria-label="Affiliations">
+      <li><sup>1</sup>KAIST AI</li>
+      <li><sup>2</sup>NAVER AI Lab</li>
+      <li><sup>3</sup>SNU AIIS</li>
+    </ul>
+    <p class="authnote"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding authors</span></p>
+    <ul class="links" aria-label="Links">
+      <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg> arXiv</span></li>
+      <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg> Paper</span></li>
+      <li><a class="btn" href="https://github.com/naver-ai/seoul-drive-model" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg> Code</a></li>
+      <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg> SNS</span></li>
+    </ul>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="frame">
+      <video data-rate1 data-loop autoplay muted loop playsinline preload="auto" width="1920" height="1080" poster="static/videos/demo.jpg">
+        <source src="static/videos/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="aigen">AI-Generated Video by SDM</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Simulated traffic on real streets</h3>
+        <p>Guided by street-view images, the generator renders the simulated traffic on the real street from any vehicle.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>One shared world for every observer</h3>
+        <p>The Consensus Cache stores vehicle and scene appearance, so separately generated views show one world.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Programmable driving simulation</h3>
+        <p>Agents turn what-if requests into executable programs and drive the vehicles under real signals and demand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>All videos on this page are generated by SDM and show simulated events.</b> None of the collisions, fires or emergencies shown here took place. The top-down views are drawn from the simulated world state.</p>
+    <p>The moving map in the background of this page does not show real roads. Because of map licensing, it is an arbitrarily generated road layout, shown for illustration only.</p>
+  </div>
+</footer>
+
+</body>
+</html>
