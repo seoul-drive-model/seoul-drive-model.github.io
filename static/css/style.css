@@ -285,3 +285,10 @@ footer { box-shadow: 0 0 0 1px rgba(20, 23, 28, 0.05); }
 .reel-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: #fff; }
 .reel-time { flex: none; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.85); }
 @media (prefers-reduced-motion: reduce) { .reel-bar { transition: none; } }
+
+/* a tighter title block (12-08) */
+.authors { margin-top: 1.4rem; }
+.affils { margin-top: 0.45rem; }
+.authnote { margin-top: 0.4rem; }
+.links { margin-top: 1.1rem; }
+:root { --dp: clamp(1.25rem, 3vh, 2rem); }
