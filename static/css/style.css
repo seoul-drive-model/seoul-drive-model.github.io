@@ -257,7 +257,7 @@ footer p:last-child { margin-bottom: 0; }
 /* ---------- the demo: in the first screen, right under the title block */
 #demo { position: relative; padding-top: var(--dp); }
 @media (min-width: 56rem) {      /* the whole video fits in the first screen: on a low window it gets narrower (the title block is 21.8rem high, the line under the video 1.4rem) */
-  #demo .wrap > .frame { max-width: max(50%, calc((100vh - var(--bar) - var(--hp) - var(--dp) - 24.5rem) * 16 / 9)); margin-inline: auto; }
+  #demo .wrap > .frame { max-width: 840px; margin-inline: auto; }   /* = SWM2 */
 }
 
 /* ---------- the sections: one sheet over the map, as wide as the column and its margins. The map stays in view at both sides */

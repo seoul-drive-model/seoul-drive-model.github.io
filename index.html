@@ -14,6 +14,21 @@
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
 
+<nav class="toc" aria-label="Sections">
+  <a href="#top">Overview</a>
+  <span class="grp">Results</span>
+  <a href="#traffic">Traffic</a>
+  <a href="#physics">Physics</a>
+  <a href="#time-skip">Time skip</a>
+  <a href="#multi-vehicle">Multi-vehicle</a>
+  <a href="#programmable">Programmable</a>
+  <span class="grp">Method &amp; Evaluation</span>
+  <a href="#method">Method</a>
+  <a href="#comparison">Comparison</a>
+  <a href="#ablation">Ablation</a>
+  <a href="#evaluation">Evaluation</a>
+</nav>
+
 <main id="top">
 
 <header class="hero">
@@ -21,7 +36,7 @@
     <button type="button" class="relbtn" aria-haspopup="true" aria-expanded="false" aria-controls="related-menu">Related Projects<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <ul class="relmenu" id="related-menu" hidden>
       <li><a href="https://seoul-world-model.github.io/" target="_blank" rel="noopener">Seoul World Model</a></li>
-      <li><span aria-disabled="true">Seoul World Model 2 (soon)</span></li>
+      <li><a href="https://seoul-world-model-2.github.io/" target="_blank" rel="noopener">Seoul World Model 2</a></li>
       <li><span aria-disabled="true">MetroMesh (soon)</span></li>
     </ul>
   </div>
@@ -30,7 +45,7 @@
       <span class="sub">Turning Real-World Streets into Programmable Driving Worlds</span>
     </h1>
     <ul class="authors" aria-label="Authors">
-      <li><a href="https://eenrue.github.io/">Hyunwook Choi</a><sup>1*</sup></li>
+      <li><a href="https://eenrue.github.io/">Hyunwook Choi</a><sup>1*‡</sup></li>
       <li><a href="https://jho-yonsei.github.io/">Jungho Lee</a><sup>2*</sup></li>
       <li><a href="https://scholar.google.com/citations?user=8wSdx3UAAAAJ">Hyunsung Kim</a><sup>1</sup></li>
       <li><a href="https://dhyun22.github.io/">Dahyun Chung</a><sup>1</sup></li>
@@ -46,7 +61,7 @@
       <li><sup>2</sup>NAVER AI Lab</li>
       <li><sup>3</sup>SNU AIIS</li>
     </ul>
-    <p class="authnote"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding authors</span></p>
+    <p class="authnote"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding authors</span><span><sup>‡</sup>Work done during an internship at NAVER AI Lab</span></p>
     <ul class="links" aria-label="Links">
       <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg> arXiv</span></li>
       <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg> Paper</span></li>
@@ -70,20 +85,550 @@
         <span class="num">01</span>
         <h3>Simulated traffic on real streets</h3>
         <p>Guided by street-view images, the generator renders the simulated traffic on the real street from any vehicle.</p>
+        <a class="more" href="#traffic">Real traffic grounding →</a>
       </div>
       <div class="card">
         <span class="num">02</span>
         <h3>One shared world for every observer</h3>
         <p>The Consensus Cache stores vehicle and scene appearance, so separately generated views show one world.</p>
+        <a class="more" href="#multi-vehicle">Multi-vehicle views →</a>
       </div>
       <div class="card">
         <span class="num">03</span>
         <h3>Programmable driving simulation</h3>
         <p>Agents turn what-if requests into executable programs and drive the vehicles under real signals and demand.</p>
+        <a class="more" href="#programmable">Programmable scenarios →</a>
       </div>
     </div>
   </div>
 </section>
+
+<div class="sheet">
+<!-- ============================================================ TRAFFIC -->
+<section id="traffic">
+  <div class="wrap">
+    <p class="kicker">Real traffic grounding</p>
+    <h2>Traffic that follows the city</h2>
+    <p class="intro">The simulation runs on Seoul’s lane-level road map with the signal plans, speed limits and traffic volumes of the requested place and hour. Each video is shown beside the world state it was rendered from.</p>
+
+    <div data-gallery>
+      <div class="tabs" role="tablist" aria-label="Traffic samples">
+        <button class="tab" role="tab" aria-controls="s-traffic-long"><span class="thumb"><img src="static/videos/traffic_long.jpg" alt=""></span><span class="name">Long drive</span></button>
+        <button class="tab" role="tab" aria-controls="s-traffic-fast"><span class="thumb"><img src="static/videos/traffic_fast.jpg" alt=""></span><span class="name">Expressway</span></button>
+        <button class="tab" role="tab" aria-controls="s-traffic-gangnam"><span class="thumb"><img src="static/videos/traffic_gangnam.jpg" alt=""></span><span class="name">Rush hour</span></button>
+        <button class="tab" role="tab" aria-controls="s-traffic-signal"><span class="thumb"><img src="static/videos/traffic_signal.jpg" alt=""></span><span class="name">Traffic signals</span></button>
+        <button class="tab" role="tab" aria-controls="s-traffic-school"><span class="thumb"><img src="static/videos/traffic_school.jpg" alt=""></span><span class="name">School zone</span></button>
+        <button class="tab" role="tab" aria-controls="s-traffic-uturn"><span class="thumb"><img src="static/videos/traffic_uturn.jpg" alt=""></span><span class="name">U-turn</span></button>
+      </div>
+
+      <article class="sample" id="s-traffic-long" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2078" height="720" poster="static/videos/traffic_long.jpg"><source src="static/videos/traffic_long.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>City-scale simulation and rendering</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Drive around the block from here at 11:07 with that hour’s traffic and back to this spot. The tour bus right ahead breaks down and catches fire; a fire truck from the nearest fire station puts it out before we come back.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-traffic-fast" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/traffic_fast.jpg"><source src="static/videos/traffic_fast.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>Expressway at the speed limit</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Drive here at 10:13 with the real traffic of that hour.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-traffic-gangnam" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/traffic_gangnam.jpg"><source src="static/videos/traffic_gangnam.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>Real traffic: Gangnam-daero, Fri 20 Nov 2026, 07:54 (2,895 vehicles/h measured)</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Drive here at 07:54 with the real traffic of that hour.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-traffic-signal" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/traffic_signal.jpg"><source src="static/videos/traffic_signal.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>Waiting at a red light</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Drive here at 13:32 with the real traffic of that hour.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-traffic-school" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/traffic_school.jpg"><source src="static/videos/traffic_school.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>School zone at 30&nbsp;km/h</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Drive here at 15:39 with the real traffic of that hour.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-traffic-uturn" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/traffic_uturn.jpg"><source src="static/videos/traffic_uturn.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>U-turn at a U-turn zone</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Make a U-turn.”</blockquote>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PHYSICS -->
+<section id="physics" class="tint">
+  <div class="wrap">
+    <p class="kicker">Physical interaction</p>
+    <h2>Contact with vehicles, barriers and buildings</h2>
+    <p class="intro">A request can ask for a collision. Off-lane commands let a program leave normal driving; the simulation resolves the contact with a vehicle, the roadside or a building, and the generator renders it on the real street.</p>
+
+    <div data-gallery>
+      <div class="tabs" role="tablist" aria-label="Physical interaction samples">
+        <button class="tab" role="tab" aria-controls="s-physics-interact"><span class="thumb"><img src="static/videos/physics_interact.jpg" alt=""></span><span class="name">Get in, and crash</span></button>
+        <button class="tab" role="tab" aria-controls="s-physics-flying"><span class="thumb"><img src="static/videos/physics_flying.jpg" alt=""></span><span class="name">Flying car</span></button>
+        <button class="tab" role="tab" aria-controls="s-physics-car"><span class="thumb"><img src="static/videos/physics_car.jpg" alt=""></span><span class="name">Rear-end collision</span></button>
+        <button class="tab" role="tab" aria-controls="s-physics-barrier"><span class="thumb"><img src="static/videos/physics_barrier.jpg" alt=""></span><span class="name">Roadside barrier</span></button>
+      </div>
+
+      <article class="sample" id="s-physics-interact" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/physics_interact.jpg"><source src="static/videos/physics_interact.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>A person gets into a car, drives off and crashes</h3>
+            <blockquote class="request"><span class="lab">Request</span>“A man walks to a stopped car, gets in, drives off and crashes into a wall.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-physics-flying" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/physics_flying.jpg"><source src="static/videos/physics_flying.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>A car that hops over traffic</h3>
+            <blockquote class="request"><span class="lab">Request</span>“A red sports car fires cold-gas thrusters, leaps about 3&nbsp;m over the row of cars ahead and lands on the road.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-physics-car" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/physics_car.jpg"><source src="static/videos/physics_car.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>Rear-end collision</h3>
+            <blockquote class="request"><span class="lab">Request</span>“The car ahead brakes suddenly and we rear-end it.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-physics-barrier" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/physics_barrier.jpg"><source src="static/videos/physics_barrier.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>Roadside barrier</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Swerve into the roadside barrier.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TIME SKIP -->
+<section id="time-skip">
+  <div class="wrap">
+    <p class="kicker">Consensus Cache · scene frame</p>
+    <h2>Skipping time</h2>
+    <p class="intro">A query can start at any simulation time. Each clip jumps ahead like a skip on a video player: the video after the skip is generated <b>without the frames in between</b>, anchored only by the last frame before it.</p>
+
+    <div data-gallery>
+      <div class="tabs" role="tablist" aria-label="Time-skip samples">
+        <button class="tab" role="tab" aria-controls="s-skip-snow"><span class="thumb"><img src="static/videos/skip_snow.jpg" alt=""></span><span class="name">Snow · 15&nbsp;s skip</span></button>
+        <button class="tab" role="tab" aria-controls="s-skip-fire"><span class="thumb"><img src="static/videos/skip_fire.jpg" alt=""></span><span class="name">Vehicle fire · 10&nbsp;s skip</span></button>
+        <button class="tab" role="tab" aria-controls="s-skip-rain"><span class="thumb"><img src="static/videos/skip_rain.jpg" alt=""></span><span class="name">Rain · 5&nbsp;s skip</span></button>
+      </div>
+
+      <article class="sample" id="s-skip-snow" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/skip_snow.jpg"><source src="static/videos/skip_snow.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>It starts to snow</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Drive on; it starts to snow. Then show the same road 15 seconds later.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-skip-fire" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/skip_fire.jpg"><source src="static/videos/skip_fire.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>A truck catches fire</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Drive on; a grey dump truck stopped ahead starts to smoke and catches fire, and we stop behind it. Then show the same road 10 seconds later.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-skip-rain" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/skip_rain.jpg"><source src="static/videos/skip_rain.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>It starts to rain</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Make it rain”, then continue 5 seconds later.</blockquote>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MULTI-VEHICLE -->
+<section id="multi-vehicle" class="tint">
+  <div class="wrap">
+    <p class="kicker">Consensus Cache · object appearance</p>
+    <h2>One world, seen from any view</h2>
+    <p class="intro">The same simulated world, rendered separately for each viewpoint: a vehicle, a pedestrian or a fixed roadside camera. The Consensus Cache gives every view the same scene frame and the same vehicle appearances, warped into its camera with the 3D boxes.</p>
+
+    <div data-gallery>
+      <div class="tabs" role="tablist" aria-label="Multi-vehicle samples">
+        <button class="tab" role="tab" aria-controls="s-multi-switch"><span class="thumb"><img src="static/videos/multi_switch.jpg" alt=""></span><span class="name">Switching vehicles</span></button>
+        <button class="tab" role="tab" aria-controls="s-multi-person"><span class="thumb stack"><img src="static/videos/multi_person.jpg" alt=""></span><span class="name">Pedestrian and vehicle</span></button>
+        <button class="tab" role="tab" aria-controls="s-multi-accident"><span class="thumb stack"><img src="static/videos/multi_accident.jpg" alt=""></span><span class="name">Accident from both cars</span></button>
+        <button class="tab" role="tab" aria-controls="s-multi-cctv"><span class="thumb stack"><img src="static/videos/multi_cctv.jpg" alt=""></span><span class="name">Car and roadside CCTV</span></button>
+      </div>
+
+      <article class="sample" id="s-multi-switch" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/multi_switch.jpg"><source src="static/videos/multi_switch.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>Switching from vehicle to vehicle</h3>
+            <blockquote class="request"><span class="lab">Views</span>The user picks the vehicle to watch from: our car, then the car ahead, then the ambulance.</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-multi-person" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2742" height="1450" poster="static/videos/multi_person.jpg"><source src="static/videos/multi_person.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>A crossing seen by a vehicle and by a pedestrian</h3>
+            <blockquote class="request"><span class="lab">Views</span>The user picks two observers: our car and a pedestrian at the crosswalk.</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-multi-accident" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2570" height="1450" poster="static/videos/multi_accident.jpg"><source src="static/videos/multi_accident.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>An accident seen from both cars</h3>
+            <blockquote class="request"><span class="lab">Views</span>The user picks two vehicles to watch from: our car and the van it runs into.</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-multi-cctv" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2148" height="1448" poster="static/videos/multi_cctv.jpg"><source src="static/videos/multi_cctv.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>A U-turn seen from the car and from a roadside CCTV</h3>
+            <blockquote class="request"><span class="lab">Views</span>The user picks two viewpoints: our car and a fixed CCTV camera on a 6&nbsp;m pole by the road.</blockquote>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROGRAMMABLE -->
+<section id="programmable">
+  <div class="wrap">
+    <p class="kicker">Server and client agents</p>
+    <h2>Programmable driving worlds</h2>
+    <p class="intro">The server agent turns a request into an executable program for the simulator; client agents drive the surrounding vehicles from what they observe. The ambulance sample can also run <b>without client agents</b>.</p>
+
+    <div data-gallery>
+      <div class="tabs" role="tablist" aria-label="Programmable samples">
+        <button class="tab" role="tab" aria-controls="s-prog-ambulance"><span class="thumb stack"><img src="static/videos/prog_ambulance.jpg" alt=""></span><span class="name">Ambulance</span></button>
+        <button class="tab" role="tab" aria-controls="s-prog-wrongway"><span class="thumb stack"><img src="static/videos/prog_wrongway.jpg" alt=""></span><span class="name">Wrong-way driver</span></button>
+        <button class="tab" role="tab" aria-controls="s-prog-tunnel"><span class="thumb stack"><img src="static/videos/prog_tunnel.jpg" alt=""></span><span class="name">Tunnel accident</span></button>
+      </div>
+
+      <article class="sample" id="s-prog-ambulance" role="tabpanel">
+        <div class="variantbar">
+          <div class="variants" data-variants role="group" aria-label="Client agents">
+            <button type="button" data-variant="agents" aria-pressed="true">With client agents</button>
+            <button type="button" data-variant="noagents" aria-pressed="false">Without client agents</button>
+          </div>
+          <span class="verdict ok" data-variant="agents">✓ The vehicles ahead yield</span>
+          <span class="verdict bad" data-variant="noagents" hidden>✗ Nobody yields</span>
+        </div>
+        <div class="frame" data-variant="agents"><video data-loop muted loop playsinline preload="none" width="2600" height="1016" poster="static/videos/prog_ambulance.jpg"><source src="static/videos/prog_ambulance.mp4" type="video/mp4"></video></div>
+        <div class="frame" data-variant="noagents" hidden><video data-loop muted loop playsinline preload="none" width="2600" height="1016" poster="static/videos/prog_ambulance_noagent.jpg"><source src="static/videos/prog_ambulance_noagent.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>An ambulance comes up from behind</h3>
+            <blockquote class="request"><span class="lab">Request</span>“An ambulance with its siren on comes up from behind the ego client in its lane.”</blockquote>
+            <p class="more">The panel at the right shows the request and the server program with the line that is running; each client agent answers next to its car in the top-down view.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-prog-wrongway" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2600" height="1016" poster="static/videos/prog_wrongway.jpg"><source src="static/videos/prog_wrongway.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>What if a car drove the wrong way on Olympic-daero, chased by a police car</h3>
+            <blockquote class="request"><span class="lab">Request</span>“News! A car is driving the wrong way on Olympic-daero, chased by a police car.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-prog-tunnel" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2600" height="1016" poster="static/videos/prog_tunnel.jpg"><source src="static/videos/prog_tunnel.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>What if a car crashed into a bus at the Seoripul Tunnel entrance</h3>
+            <blockquote class="request"><span class="lab">Request</span>“News! A car crashed into a bus at the Seoripul Tunnel entrance.”</blockquote>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section id="method" class="tint">
+  <div class="wrap">
+    <p class="kicker">Method</p>
+    <h2>Simulate what happens, then render how it looks</h2>
+    <p class="intro">SDM answers a what-if request in two steps. It <b>simulates what happens</b>: a server agent programs a traffic simulation of Seoul and client agents drive the vehicles. Then it <b>renders how it looks</b> on the real street.</p>
+
+    <figure>
+      <div class="fig"><img src="static/images/fig2_pipeline.png" width="4168" height="1646" alt="Pipeline of Seoul Drive Model. Left: a server agent writes a program for the traffic simulator from a user request, and client agents observe, act and update the shared world state. Right: a video diffusion transformer receives the abstract state, the warped street video, street-view references, an optional history and the Consensus Cache, and generates the video."></div>
+      <figcaption><b>Overall pipeline.</b> (a) The server agent writes a program for the traffic simulator, and client agents act in it. (b) The video generator renders the simulated state on the real street, guided by nearby street-view images and the Consensus Cache.</figcaption>
+    </figure>
+
+    <div class="frame" style="margin-top: 2rem">
+      <video data-loop muted loop playsinline preload="none" width="2570" height="1450" poster="static/videos/method_conditions.jpg">
+        <source src="static/videos/method_conditions.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="aigen">AI-Generated Video by SDM</p>
+    <p class="caption">What the generator receives for one video (the rush-hour sample above), and the video it generates, at the bottom right.</p>
+  </div>
+</section>
+
+<!-- ============================================================ COMPARISON -->
+<section id="comparison">
+  <div class="wrap">
+    <p class="kicker">Comparison · Other models</p>
+    <h2>The same input, given to other models</h2>
+    <p class="intro">Two comparisons. On Seoul streets, four image-to-video models receive <b>the same starting image and request</b> as SDM. On nuScenes, eight video generation models receive <b>the same first frame and camera path</b>.</p>
+
+    <h3 class="subhead">Given the same request <span class="tag">Seoul-Request-Bench</span></h3>
+    <p class="lead">Each model starts from the same image and takes the request as its text prompt, in its recommended setting. SDM simulates the requested event first and then renders it.</p>
+
+    <div data-gallery>
+      <div class="tabs" role="tablist" aria-label="Request comparison samples">
+        <button class="tab" role="tab" aria-controls="s-cmp-reverse"><span class="thumb mid"><img src="static/videos/cmp_request_reverse.jpg" alt=""></span><span class="name">Pass, reverse, turn in</span></button>
+        <button class="tab" role="tab" aria-controls="s-cmp-cutin"><span class="thumb mid"><img src="static/videos/cmp_request_cutin.jpg" alt=""></span><span class="name">Cut-in</span></button>
+      </div>
+
+      <article class="sample" id="s-cmp-reverse" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2600" height="978" poster="static/videos/cmp_request_reverse.jpg"><source src="static/videos/cmp_request_reverse.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Videos by SDM and the compared models</p>
+        <div class="meta">
+          <div>
+            <h3>Pass the side road, reverse, and turn into it</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Make our vehicle pass the side road on the right, reverse along the main road, and then turn into the side road.”</blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-cmp-cutin" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2600" height="978" poster="static/videos/cmp_request_cutin.jpg"><source src="static/videos/cmp_request_cutin.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Videos by SDM and the compared models</p>
+        <div class="meta">
+          <div>
+            <h3>A car cuts in to reach a side road</h3>
+            <blockquote class="request"><span class="lab">Request</span>“Make the white compact car in the left lane abruptly cut in front of our vehicle to enter the side road on the right.”</blockquote>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="subhead">Given the same first frame <span class="tag">nuScenes-Ref-Bench</span></h3>
+    <p class="lead">Every model is given the first frame and camera path of a 22&nbsp;s nuScenes recording and generates the other 220 frames. Six baselines also receive the HD map and 3D boxes, two the street-view references; SDM uses both.</p>
+
+    <div data-gallery>
+      <div class="tabs" role="tablist" aria-label="nuScenes comparison samples">
+        <button class="tab" role="tab" aria-controls="s-cmp-0523"><span class="thumb stack right"><img src="static/videos/cmp_nusc_0523.jpg" alt=""></span><span class="name">Scene 0523</span></button>
+        <button class="tab" role="tab" aria-controls="s-cmp-0783"><span class="thumb stack right"><img src="static/videos/cmp_nusc_0783.jpg" alt=""></span><span class="name">Scene 0783</span></button>
+      </div>
+
+      <article class="sample" id="s-cmp-0523" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2600" height="1472" poster="static/videos/cmp_nusc_0523.jpg"><source src="static/videos/cmp_nusc_0523.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Videos by SDM and the compared models (“Ground truth” is a real recording)</p>
+        <div class="meta">
+          <div>
+            <h3>Across an open junction</h3>
+            <p>Ground truth and SDM on top, the eight baselines below. All ten videos play in sync.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="sample" id="s-cmp-0783" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2600" height="1472" poster="static/videos/cmp_nusc_0783.jpg"><source src="static/videos/cmp_nusc_0783.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Videos by SDM and the compared models (“Ground truth” is a real recording)</p>
+        <div class="meta">
+          <div>
+            <h3>Downtown, starting behind a bus</h3>
+            <p>Ground truth and SDM on top, the eight baselines below. All ten videos play in sync.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ABLATION -->
+<section id="ablation" class="tint">
+  <div class="wrap">
+    <p class="kicker">Ablation · Consensus Cache</p>
+    <h2>What the Consensus Cache carries</h2>
+    <p class="intro">Here the generator has no first frame. The Consensus Cache provides a scene frame from 10&nbsp;s earlier and each vehicle’s appearance; <b>without the cache</b>, only street-view references captured on another day remain.</p>
+
+    <div class="frame"><video data-loop muted loop playsinline preload="none" width="2600" height="484" poster="static/videos/ablation_cache.jpg"><source src="static/videos/ablation_cache.mp4" type="video/mp4"></video></div>
+    <p class="aigen">AI-Generated Videos by SDM (“Ground truth” is a real recording)</p>
+    <p class="caption"><b>A rainy recording from nuScenes-Ref-Bench (22&nbsp;s).</b> With the cache, SDM keeps the overcast sky and the wet road of the recording. Without it, the sky clears and the road dries, as in the references, and vehicles change color: the red car on the right at about 10&nbsp;s turns gray. Over the whole benchmark, removing the cache lowers PSNR from 18.85 to 15.88&nbsp;dB (Table&nbsp;2).</p>
+  </div>
+</section>
+
+<!-- ============================================================ EVALUATION -->
+<section id="evaluation">
+  <div class="wrap">
+    <p class="kicker">Evaluation</p>
+    <h2>Rendering quality and request execution</h2>
+    <p class="intro"><b>nuScenes-Ref-Bench</b> tests the generator alone on 30 held-out scenes. <b>Seoul-Request-Bench</b> scores the full system on 240 what-if scenarios for event occurrence (D1), causal coherence (D2) and physical plausibility (D3).</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v">132.9<small>vs 205.9</small></div><div class="l">FVD on nuScenes-Ref-Bench, against the best baseline</div></div>
+      <div class="stat"><div class="v">20.90<small>vs 17.04&nbsp;dB</small></div><div class="l">PSNR to the ground-truth video, against the best baseline</div></div>
+      <div class="stat"><div class="v">0.781<small>vs 0.529</small></div><div class="l">Requested event occurs (D1) on Seoul-Request-Bench, against the best image-to-video baseline</div></div>
+      <div class="stat"><div class="v">0.633<small>vs 0.383</small></div><div class="l">Physically plausible motion and contact (D3), against the best baseline</div></div>
+    </div>
+
+    <div class="stackgap">
+      <div class="tablewrap">
+        <p class="tcap"><b>Table&nbsp;1. Comparison on nuScenes-Ref-Bench.</b> Every model is given the first frame, and SDM uses the conditions of both groups. Best results are in bold.</p>
+        <div class="tscroll">
+          <table class="dense">
+            <thead><tr><th>Method</th><th>FID↓</th><th>FVD↓</th><th>PSNR↑</th><th>SSIM↑</th><th>LPIPS↓</th><th>RotErr↓</th><th>TransErr↓</th><th>LET-APL↑</th><th>LET-AP↑</th><th>LET-APH↑</th><th>F1↑</th><th>Cat. Acc.↑</th><th>x-err.↓</th><th>ReID-pair↑</th><th>ReID-vsGT↑</th></tr></thead>
+            <tbody>
+              <tr class="group"><td colspan="16">HD map / 3D box conditioned</td></tr>
+              <tr><td>MagicDrive-V2</td><td>33.55</td><td>261.4</td><td>16.25</td><td>0.565</td><td>0.466</td><td>17.39</td><td>27.3</td><td>0.127</td><td>0.228</td><td>0.197</td><td>0.437</td><td>0.631</td><td>0.927</td><td>0.701</td><td>0.546</td></tr>
+              <tr><td>OpenDWM</td><td>66.28</td><td>533.2</td><td>15.71</td><td>0.557</td><td>0.557</td><td>9.57</td><td>12.2</td><td>0.025</td><td>0.046</td><td>0.034</td><td>0.195</td><td>0.574</td><td>1.140</td><td>0.611</td><td>0.366</td></tr>
+              <tr><td>UniMLVG</td><td>47.34</td><td>291.3</td><td>16.23</td><td>0.545</td><td>0.511</td><td>3.59</td><td>11.4</td><td>0.079</td><td>0.136</td><td>0.110</td><td>0.226</td><td>0.587</td><td>1.047</td><td>0.648</td><td>0.468</td></tr>
+              <tr><td>OmniDreams</td><td>56.22</td><td>404.1</td><td>15.24</td><td>0.514</td><td>0.527</td><td>4.71</td><td>8.1</td><td>0.058</td><td>0.101</td><td>0.083</td><td>0.355</td><td>0.633</td><td>1.060</td><td>0.680</td><td>0.494</td></tr>
+              <tr><td>DreamForge-DiT</td><td>38.25</td><td>291.1</td><td>16.10</td><td>0.533</td><td>0.492</td><td>3.89</td><td>10.4</td><td>0.003</td><td>0.006</td><td>0.004</td><td>0.316</td><td>0.550</td><td>1.161</td><td>0.646</td><td>0.439</td></tr>
+              <tr><td>HorizonDrive</td><td>30.36</td><td>205.9</td><td>17.04</td><td>0.562</td><td>0.447</td><td>3.40</td><td>5.5</td><td class="best">0.188</td><td class="best">0.303</td><td class="best">0.244</td><td>0.432</td><td>0.605</td><td>0.912</td><td>0.713</td><td>0.589</td></tr>
+              <tr class="group"><td colspan="16">Street-view reference conditioned</td></tr>
+              <tr><td>Seoul World Model</td><td>43.12</td><td>371.9</td><td>16.04</td><td>0.555</td><td>0.427</td><td>4.20</td><td>7.3</td><td>0.004</td><td>0.007</td><td>0.006</td><td>0.486</td><td>0.745</td><td>0.657</td><td>0.656</td><td>0.497</td></tr>
+              <tr><td>Lyra 2.0</td><td>40.57</td><td>307.0</td><td>15.70</td><td>0.561</td><td>0.500</td><td>3.23</td><td>6.8</td><td>0.012</td><td>0.017</td><td>0.016</td><td>0.230</td><td>0.576</td><td>1.333</td><td>0.672</td><td>0.436</td></tr>
+              <tr><td>AlayaWorld-DMD</td><td>40.95</td><td>346.0</td><td>15.11</td><td>0.525</td><td>0.541</td><td>6.26</td><td>27.1</td><td>0.006</td><td>0.011</td><td>0.010</td><td>0.296</td><td>0.563</td><td>1.053</td><td>0.662</td><td>0.447</td></tr>
+              <tr class="ours"><td>SDM</td><td class="best">19.38</td><td class="best">132.9</td><td class="best">20.90</td><td class="best">0.659</td><td class="best">0.285</td><td class="best">1.39</td><td class="best">3.9</td><td>0.144</td><td>0.232</td><td>0.202</td><td class="best">0.683</td><td class="best">0.853</td><td class="best">0.381</td><td class="best">0.728</td><td class="best">0.630</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <p class="tcap"><b>Table&nbsp;2. Ablation on nuScenes-Ref-Bench.</b> Top: conditions of the generator, with the ground-truth first frame given. Bottom: the Consensus Cache, without the first frame.</p>
+        <div class="tscroll">
+          <table class="dense">
+            <thead><tr><th>Variant</th><th>FID↓</th><th>FVD↓</th><th>PSNR↑</th><th>SSIM↑</th><th>LPIPS↓</th><th>RotErr↓</th><th>TransErr↓</th><th>LET-APL↑</th><th>LET-AP↑</th><th>LET-APH↑</th><th>F1↑</th><th>Cat. Acc.↑</th><th>x-err.↓</th><th>ReID-pair↑</th><th>ReID-vsGT↑</th></tr></thead>
+            <tbody>
+              <tr class="group"><td colspan="16">Generator conditions (first frame given)</td></tr>
+              <tr class="ours"><td>SDM (full)</td><td>19.38</td><td>132.9</td><td>20.90</td><td>0.659</td><td>0.285</td><td>1.39</td><td>3.9</td><td>0.144</td><td>0.232</td><td>0.202</td><td>0.683</td><td>0.853</td><td>0.381</td><td>0.728</td><td>0.630</td></tr>
+              <tr><td>w/o HD map</td><td>24.25</td><td>170.6</td><td>20.02</td><td>0.641</td><td>0.314</td><td>1.62</td><td>4.2</td><td>0.017</td><td>0.026</td><td>0.024</td><td>0.592</td><td>0.824</td><td>0.469</td><td>0.705</td><td>0.559</td></tr>
+              <tr><td>w/o warp</td><td>19.62</td><td>141.8</td><td>19.46</td><td>0.621</td><td>0.348</td><td>1.83</td><td>4.5</td><td>0.117</td><td>0.189</td><td>0.167</td><td>0.597</td><td>0.797</td><td>0.600</td><td>0.728</td><td>0.614</td></tr>
+              <tr><td>w/o reference</td><td>24.51</td><td>168.5</td><td>19.63</td><td>0.630</td><td>0.366</td><td>2.10</td><td>6.9</td><td>0.125</td><td>0.198</td><td>0.180</td><td>0.504</td><td>0.689</td><td>0.689</td><td>0.725</td><td>0.589</td></tr>
+              <tr class="group"><td colspan="16">Consensus Cache (without the first frame)</td></tr>
+              <tr class="ours"><td>SDM (full)</td><td>23.68</td><td>174.5</td><td>18.85</td><td>0.630</td><td>0.327</td><td>1.68</td><td>4.5</td><td>0.106</td><td>0.177</td><td>0.157</td><td>0.653</td><td>0.841</td><td>0.421</td><td>0.726</td><td>0.595</td></tr>
+              <tr><td>w/o cache</td><td>31.10</td><td>251.2</td><td>15.88</td><td>0.588</td><td>0.391</td><td>1.81</td><td>5.1</td><td>0.072</td><td>0.128</td><td>0.113</td><td>0.605</td><td>0.824</td><td>0.448</td><td>0.726</td><td>0.557</td></tr>
+              <tr><td>w/o scene frame</td><td>31.05</td><td>243.3</td><td>15.93</td><td>0.589</td><td>0.388</td><td>1.63</td><td>4.5</td><td>0.084</td><td>0.140</td><td>0.121</td><td>0.604</td><td>0.827</td><td>0.478</td><td>0.730</td><td>0.560</td></tr>
+              <tr><td>w/o object warp</td><td>24.41</td><td>175.8</td><td>18.69</td><td>0.627</td><td>0.332</td><td>1.31</td><td>3.9</td><td>0.100</td><td>0.167</td><td>0.148</td><td>0.633</td><td>0.829</td><td>0.468</td><td>0.726</td><td>0.591</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tables">
+        <div class="tablewrap">
+          <p class="tcap"><b>Table&nbsp;3. Comparison on Seoul-Request-Bench.</b> Each score is the fraction of the questions of one dimension that a model passes.</p>
+          <div class="tscroll">
+            <table>
+              <thead><tr><th>Method</th><th>D1 Event↑</th><th>D2 Causal↑</th><th>D3 Physical↑</th></tr></thead>
+              <tbody>
+                <tr><td>Cosmos3-Nano</td><td>0.529</td><td>0.594</td><td>0.383</td></tr>
+                <tr><td>Wan2.2-I2V-A14B</td><td>0.506</td><td>0.489</td><td>0.352</td></tr>
+                <tr><td>LTX-2.5</td><td>0.457</td><td>0.505</td><td>0.293</td></tr>
+                <tr><td>CogVideoX1.5-5B-I2V</td><td>0.422</td><td>0.389</td><td>0.175</td></tr>
+                <tr class="ours"><td>SDM</td><td class="best">0.781</td><td class="best">0.762</td><td class="best">0.633</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <p class="tcap"><b>Table&nbsp;4. Ablation on Seoul-Request-Bench.</b> Contributions of agentic programming and execution feedback.</p>
+          <div class="tscroll">
+            <table>
+              <thead><tr><th>Simulator</th><th>D1 Event↑</th><th>D2 Causal↑</th><th>D3 Physical↑</th></tr></thead>
+              <tbody>
+                <tr class="ours"><td>SDM (full)</td><td class="best">0.781</td><td class="best">0.762</td><td class="best">0.633</td></tr>
+                <tr><td>Centralized LLM</td><td>0.656</td><td>0.660</td><td>0.509</td></tr>
+                <tr><td>w/o self-feedback</td><td>0.647</td><td>0.644</td><td>0.517</td></tr>
+                <tr><td>Rule-based</td><td>0.425</td><td>0.473</td><td>0.305</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
 
 </main>
 
