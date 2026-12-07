@@ -268,3 +268,20 @@ footer p:last-child { margin-bottom: 0; }
 .sheet > section + section { border-top: 1px solid var(--line); }
 .sheet > section.tint { background: rgba(241, 243, 246, 0.72); }
 footer { box-shadow: 0 0 0 1px rgba(20, 23, 28, 0.05); }
+
+/* demo player (as World Observer's hero reel) */
+#demo .frame { position: relative; cursor: default; }                      /* not the click-to-zoom of the other clips */
+#demo .frame video { cursor: pointer; }
+.reel-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.65rem; padding: 2rem 1rem 0.75rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); color: #fff; opacity: 0; transition: opacity 0.2s; }
+#demo .frame:hover .reel-bar, .reel-bar:focus-within { opacity: 1; }
+@media (hover: none) { .reel-bar { opacity: 1; } }
+.reel-btn { flex: none; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border: 0; padding: 0; background: none; color: rgba(255, 255, 255, 0.85); cursor: pointer; border-radius: 999px; }
+.reel-btn:hover { color: #fff; }
+.reel-btn svg { width: 1.125rem; height: 1.125rem; }
+.reel-btn:focus-visible, .reel-seek:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.reel-seek { flex: 1; min-width: 0; padding: 0.4rem 0; cursor: pointer; border-radius: 4px; touch-action: none; }
+.reel-track { position: relative; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.reel-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: #fff; }
+.reel-time { flex: none; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.85); }
+@media (prefers-reduced-motion: reduce) { .reel-bar { transition: none; } }

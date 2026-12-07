@@ -11,7 +11,9 @@
   if (location.hash) {                       // a reload keeps e.g. #traffic from a nav click: drop it, always start at the demo
     try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
   }
-  function toTop() { window.scrollTo(0, 0); }
+  var moved = false;                         // 12-08: the viewer scrolled / pressed a key: never pull the page back up
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true }); });
+  function toTop() { if (!moved) window.scrollTo(0, 0); }
   toTop();
   document.addEventListener("DOMContentLoaded", toTop);
   window.addEventListener("load", function () { toTop(); setTimeout(toTop, 50); setTimeout(toTop, 300); });

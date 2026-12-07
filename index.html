@@ -64,9 +64,8 @@
     <p class="authnote"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding authors</span><span><sup>‡</sup>Work done during an internship at NAVER AI Lab</span></p>
     <ul class="links" aria-label="Links">
       <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg> arXiv</span></li>
-      <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg> Paper</span></li>
+      <li><a class="btn" href="static/paper/seoul_drive_model.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg> Paper</a></li>
       <li><a class="btn" href="https://github.com/naver-ai/seoul-drive-model" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg> Code</a></li>
-      <li><span class="btn" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg> SNS</span></li>
     </ul>
   </div>
 </header>
@@ -74,9 +73,14 @@
 <section id="demo">
   <div class="wrap">
     <div class="frame">
-      <video data-rate1 data-loop autoplay muted loop playsinline preload="auto" width="1920" height="1080" poster="static/videos/demo.jpg">
+      <video id="reel-video" data-rate1 autoplay muted loop playsinline disablepictureinpicture preload="auto" width="1920" height="1080" poster="static/videos/demo.jpg">
         <source src="static/videos/demo.mp4" type="video/mp4">
       </video>
+        <div class="reel-bar">
+          <button class="reel-btn" id="reel-play" type="button" aria-label="Pause"><svg id="reel-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+          <div class="reel-seek" id="reel-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="reel-track"><div class="reel-fill" id="reel-fill"></div></div></div>
+          <span class="reel-time" id="reel-time">0:00</span>
+        </div>
     </div>
     <p class="aigen">AI-Generated Video by SDM</p>
 
@@ -91,7 +95,7 @@
         <span class="num">02</span>
         <h3>One shared world for every observer</h3>
         <p>The Consensus Cache stores vehicle and scene appearance, so separately generated views show one world.</p>
-        <a class="more" href="#multi-vehicle">Multi-vehicle views →</a>
+        <a class="more" href="#time-skip" style="margin-right:1.2rem">Any time →</a><a class="more" href="#multi-vehicle">Any view →</a>
       </div>
       <div class="card">
         <span class="num">03</span>
@@ -211,7 +215,7 @@
         <div class="meta">
           <div>
             <h3>A person gets into a car, drives off and crashes</h3>
-            <blockquote class="request"><span class="lab">Request</span>“A man walks to a stopped car, gets in, drives off and crashes into a wall.”</blockquote>
+            <blockquote class="request"><span class="lab">Request</span>“A man walks to a stopped car, gets in, drives off and crashes into a wall, and the car explodes.”</blockquote>
           </div>
         </div>
       </article>
@@ -222,7 +226,7 @@
         <div class="meta">
           <div>
             <h3>A car that hops over traffic</h3>
-            <blockquote class="request"><span class="lab">Request</span>“A red sports car fires cold-gas thrusters, leaps about 3&nbsp;m over the row of cars ahead and lands on the road.”</blockquote>
+            <blockquote class="request"><span class="lab">Request</span>“A red sports car fires its thrusters and jumps over the car ahead.”</blockquote>
           </div>
         </div>
       </article>
@@ -313,11 +317,23 @@
 
     <div data-gallery>
       <div class="tabs" role="tablist" aria-label="Multi-vehicle samples">
+        <button class="tab" role="tab" aria-controls="s-multi-cctv"><span class="thumb stack"><img src="static/videos/multi_cctv.jpg" alt=""></span><span class="name">Car and roadside CCTV</span></button>
         <button class="tab" role="tab" aria-controls="s-multi-switch"><span class="thumb"><img src="static/videos/multi_switch.jpg" alt=""></span><span class="name">Switching vehicles</span></button>
         <button class="tab" role="tab" aria-controls="s-multi-person"><span class="thumb stack"><img src="static/videos/multi_person.jpg" alt=""></span><span class="name">Pedestrian and vehicle</span></button>
         <button class="tab" role="tab" aria-controls="s-multi-accident"><span class="thumb stack"><img src="static/videos/multi_accident.jpg" alt=""></span><span class="name">Accident from both cars</span></button>
-        <button class="tab" role="tab" aria-controls="s-multi-cctv"><span class="thumb stack"><img src="static/videos/multi_cctv.jpg" alt=""></span><span class="name">Car and roadside CCTV</span></button>
       </div>
+
+      
+      <article class="sample" id="s-multi-cctv" role="tabpanel">
+        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2148" height="1448" poster="static/videos/multi_cctv.jpg"><source src="static/videos/multi_cctv.mp4" type="video/mp4"></video></div>
+        <p class="aigen">AI-Generated Video by SDM</p>
+        <div class="meta">
+          <div>
+            <h3>A U-turn seen from the car and from a roadside CCTV</h3>
+            <blockquote class="request"><span class="lab">Views</span>The user picks two viewpoints: our car and a fixed CCTV camera on a 6&nbsp;m pole by the road.</blockquote>
+          </div>
+        </div>
+      </article>
 
       <article class="sample" id="s-multi-switch" role="tabpanel">
         <div class="frame"><video data-loop muted loop playsinline preload="none" width="2008" height="720" poster="static/videos/multi_switch.jpg"><source src="static/videos/multi_switch.mp4" type="video/mp4"></video></div>
@@ -348,17 +364,6 @@
           <div>
             <h3>An accident seen from both cars</h3>
             <blockquote class="request"><span class="lab">Views</span>The user picks two vehicles to watch from: our car and the van it runs into.</blockquote>
-          </div>
-        </div>
-      </article>
-
-      <article class="sample" id="s-multi-cctv" role="tabpanel">
-        <div class="frame"><video data-loop muted loop playsinline preload="none" width="2148" height="1448" poster="static/videos/multi_cctv.jpg"><source src="static/videos/multi_cctv.mp4" type="video/mp4"></video></div>
-        <p class="aigen">AI-Generated Video by SDM</p>
-        <div class="meta">
-          <div>
-            <h3>A U-turn seen from the car and from a roadside CCTV</h3>
-            <blockquote class="request"><span class="lab">Views</span>The user picks two viewpoints: our car and a fixed CCTV camera on a 6&nbsp;m pole by the road.</blockquote>
           </div>
         </div>
       </article>
@@ -639,5 +644,74 @@
   </div>
 </footer>
 
+<script>
+function initReel() {
+            const v = document.getElementById('reel-video');
+            if (!v) return;
+            const play = document.getElementById('reel-play'), ico = document.getElementById('reel-ico');
+            const seek = document.getElementById('reel-seek'), fill = document.getElementById('reel-fill');
+            const time = document.getElementById('reel-time');
+            const PAUSE = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+            const PLAY = '<path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/>';
+            const fmt = t => { t = Math.max(0, t | 0); return (t / 60 | 0) + ':' + ('0' + t % 60).slice(-2); };
+            const sync = () => { const on = !v.paused; ico.innerHTML = on ? PAUSE : PLAY; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+            const toggle = () => { if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); };
+            v.addEventListener('click', toggle);
+            play.addEventListener('click', toggle);
+            v.addEventListener('play', sync);
+            v.addEventListener('pause', sync);
+            v.addEventListener('timeupdate', () => {
+                if (!v.duration) return;
+                const pct = 100 * v.currentTime / v.duration;
+                fill.style.width = pct + '%';
+                seek.setAttribute('aria-valuenow', Math.round(pct));
+                time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
+            });
+            let seekTo = t => { v.currentTime = t; };
+            const to = e => { const r = seek.getBoundingClientRect(); const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (v.duration) seekTo(x * v.duration); };
+            let drag = false;
+            seek.addEventListener('pointerdown', e => { drag = true; seek.setPointerCapture(e.pointerId); to(e); });
+            seek.addEventListener('pointermove', e => { if (drag) to(e); });
+            seek.addEventListener('pointerup', () => { drag = false; });
+            seek.addEventListener('keydown', e => {
+                if (!v.duration) return;
+                if (e.key === 'ArrowRight') { seekTo(Math.min(v.duration, v.currentTime + 5)); e.preventDefault(); }
+                if (e.key === 'ArrowLeft') { seekTo(Math.max(0, v.currentTime - 5)); e.preventDefault(); }
+                if (e.key === ' ' || e.key === 'Enter') { toggle(); e.preventDefault(); }
+            });
+            // Hosts without HTTP Range support make the video unseekable: prefetch it as a blob in the
+            // background and switch to it only when the viewer seeks, so playback is never interrupted
+            let blobUrl = null, blobReq = null, swapping = false, pendingT = 0;
+            const seekable = () => { const r = v.seekable; return r.length && r.end(r.length - 1) >= v.duration - 1; };
+            const prefetch = () => {
+                if (blobReq || !isFinite(v.duration) || seekable()) return blobReq;
+                blobReq = fetch(v.currentSrc).then(res => res.blob()).then(b => (blobUrl = URL.createObjectURL(b))).catch(() => null);
+                return blobReq;
+            };
+            seekTo = t => {
+                if (!v.duration) return;
+                if (seekable() || v.src === blobUrl) { v.currentTime = t; return; }
+                const p = prefetch();
+                if (!p) { v.currentTime = t; return; }
+                pendingT = t;
+                if (swapping) return;
+                swapping = true;
+                p.then(url => {
+                    if (!url) { swapping = false; return; }
+                    const on = !v.paused;
+                    v.addEventListener('loadedmetadata', () => {
+                        v.currentTime = pendingT;
+                        if (on) { const q = v.play(); if (q) q.catch(() => {}); }
+                    }, { once: true });
+                    v.src = url;
+                });
+            };
+            v.addEventListener('loadedmetadata', prefetch, { once: true });
+            if (v.readyState >= 1) prefetch();
+            sync();
+        }
+document.querySelector('#demo .frame').addEventListener('click', function (e) { e.stopPropagation(); });
+initReel();
+</script>
 </body>
 </html>
