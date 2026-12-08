@@ -300,3 +300,18 @@ footer { box-shadow: 0 0 0 1px rgba(20, 23, 28, 0.05); }
 .tldr p { margin: 0; font-size: 1.02rem; line-height: 1.62; color: var(--ink-2); }
 .tldr .q { color: var(--ink); font-weight: 600; }
 .tldr b { color: var(--ink); font-weight: 600; }
+
+/* phones (12-08 user: on a phone Related Projects overlapped the title and the type was large next to the narrow videos) */
+@media (max-width: 36rem) {
+  :root { --k: 0.82; }                                         /* every rem-sized text and space a step smaller */
+  .authors { gap: 0.2rem 0.9rem; }
+  .tldr { padding: 0.9rem 1rem 1rem; }
+  .tldr p { font-size: 0.98rem; line-height: 1.58; }
+  .intro { font-size: 1.02rem; }
+  .request { font-size: 0.98rem; }
+}
+@media (max-width: 48rem) {                                     /* phones and small tablets: Related Projects above the title, not over it */
+  .related { position: relative; top: auto; right: auto; display: flex; justify-content: center; margin: 0 auto 0.8rem; }
+  .relbtn { padding: 6px 12px; font-size: 13px; }
+  .relmenu { right: auto; left: 50%; transform: translateX(-50%); }
+}
